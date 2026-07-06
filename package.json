@@ -1,0 +1,13 @@
+{
+  "name": "wallet-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "migrate": "npx sequelize-cli db:migrate",
+    "seed": "npx sequelize-cli db:seed:all",
+    "undo:migrate": "npx sequelize-cli db:migrate:undo:all",
+    "undo:seed": "npx sequelize-cli db:seed:undo:all"
+  }
+}
