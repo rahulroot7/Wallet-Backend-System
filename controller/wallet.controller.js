@@ -108,7 +108,6 @@ exports.debit = async (req, res) => {
                 message: "KYC not approved"
             });
         }
-
         // Calculate Wallet Balance
         const balanceResult = await WalletTransaction.findOne({
             attributes: [
@@ -176,7 +175,6 @@ exports.debit = async (req, res) => {
                 message: "Daily Debit Limit Exceeded"
             });
         }
-
         // Create Debit Entry
         const debit = await WalletTransaction.create({
             userId: req.user.id,
@@ -186,7 +184,6 @@ exports.debit = async (req, res) => {
         }, {
             transaction
         });
-
         await transaction.commit();
         return res.status(201).json(
             new ApiResponse(

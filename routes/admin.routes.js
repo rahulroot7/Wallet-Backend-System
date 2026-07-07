@@ -6,20 +6,7 @@ const adminController = require("../controller/admin.controller");
 const { updateKycValidation } = require("../validator/admin.validation");
 const { ROLE } = require("../utils/constants");
 
-router.get(
-    "/kyc/pending",
-    auth,
-    role(ROLE.ADMIN),
-    adminController.pendingKyc
-);
-
-router.patch(
-    "/kyc/:id",
-    auth,
-    role(ROLE.ADMIN),
-    validate,
-    updateKycValidation,
-    adminController.updateKyc
-);
+router.get("/kyc/pending", auth, role(ROLE.ADMIN), adminController.pendingKyc);
+router.patch("/kyc/:id", auth, role(ROLE.ADMIN), validate, updateKycValidation, adminController.updateKyc);
 
 module.exports = router;

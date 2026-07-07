@@ -8,6 +8,5 @@ module.exports = (req, res, next) => {
             errors: errors.array()
         });
     }
-
     next();
 };
